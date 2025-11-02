@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DRF Posts Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            position: relative;
+            background-color: #000;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('/static/images/perpus.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            opacity: 0.6;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            position: relative;
+            text-align: center;
+            margin-bottom: 40px;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .add-button {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .add-button:hover {
+            background-color: #45a049;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            padding: 20px 0;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .card-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(45deg, #f0f0f0, #e0e0e0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .card-image .placeholder {
+            font-size: 3rem;
+            color: #999;
+            opacity: 0.5;
+        }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #333;
+            margin: 0;
+            line-height: 1.4;
+        }
+
+        .card-info {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .info-icon {
+            width: 16px;
+            height: 16px;
+            opacity: 0.7;
+        }
+
+        .author {
+            font-weight: 600;
+            color: #4a5568;
+        }
+
+        .date {
+            color: #718096;
+        }
+
+        .rating {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .rating.excellent {
+            background: #c6f6d5;
+            color: #22543d;
+        }
+
+        .rating.average {
+            background: #fed7d7;
+            color: #742a2a;
+        }
+
+        .rating.bad {
+            background: #fbb6ce;
+            color: #702459;
+        }
+
+        .edit-btn {
+            background: #004d4dff;
+            color: white;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 4px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+        }
+
+        .edit-btn:hover {
+            background: #037070ff;
+        }
+        
+        .edit-btn-full {
+            display: block;
+            background-color: #004d4dff;
+            color: white;
+            text-align: center;
+            border: none;
+            border-radius: 4px;
+            padding: 8px 15px;
+            cursor: pointer;
+            font-size: 14px;
+            text-decoration: none;
+            margin-top: 15px;
+            width: 100%;
+        }
+        
+        .edit-btn-full:hover {
+            background-color: #037070ff;
+        }
+        
+        .edit-button-container {
+            margin-top: 15px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            color: #666;
+            justify-content: space-between;
+        }
+
+        .info-content {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .no-posts {
+            text-align: center;
+            color: white;
+            font-size: 1.2rem;
+            margin-top: 50px;
+            opacity: 0.8;
+        }
+
+        @media (max-width: 768px) {
+            .cards-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            body {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Data Buku</h1>
+            <p>Manage your book collection efficiently</p>
+            <a href="{% url 'add_post' %}" class="add-button">Add</a>
+        </div>
+
+        {% if posts %}
+            <div class="cards-grid">
+                {% for post in posts %}
+                    <div class="card">
+                        <div class="card-image">
+                            {% if post.image %}
+                                <img src="{{ post.image.url }}" alt="{{ post.nama }}">
+                            {% else %}
+                                <div class="placeholder">📖</div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="card-content">
+                            <div class="info-item">
+                                <h3 class="card-title">{{ post.nama }}</h3>
+                                <a href="{% url 'edit_post' post.id %}" class="edit-btn">Edit</a>
+                            </div>
+                            
+                            <div class="card-info">
+                                <div class="info-item">
+                                    <div class="info-content">
+                                        <span class="info-icon">👤</span>
+                                        <span class="author">{{ post.author }}</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="info-item">
+                                    <div class="info-content">
+                                        <span class="info-icon">📅</span>
+                                        <span class="date">{{ post.uploaded|date:"M d, Y" }}</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="info-item">
+                                    <div class="info-content">
+                                        <span class="info-icon">⭐</span>
+                                        <span class="rating {{ post.rating }}">
+                                            {% if post.rating == 'excellent' %}
+                                                Excellent
+                                            {% elif post.rating == 'average' %}
+                                                Average
+                                            {% else %}
+                                                Needs Improvement
+                                            {% endif %}
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="no-posts">
+                <h2>No posts available yet</h2>
+                <p>Check back later for new content!</p>
+            </div>
+        {% endif %}
+    </div>
+
+    <script>
+        function editField(fieldType, postId) {
+            // You can customize this function to handle editing
+            // For now, it shows an alert with the field information
+            alert(`Edit ${fieldType} for post ID: ${postId}`);
+            
+            // Example of how you might implement editing:
+            // 1. Show a modal with current value
+            // 2. Allow user to edit the value
+            // 3. Send AJAX request to update the value
+            // 4. Refresh the card or page to show updated value
+            
+            console.log(`Editing ${fieldType} for post ${postId}`);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">{{ title }}</h4>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        {% csrf_token %}
+                        
+                        <div class="mb-3">
+                            <label for="{{ form.mahasiswa.id_for_label }}" class="form-label">Mahasiswa</label>
+                            {{ form.mahasiswa }}
+                            {% if form.mahasiswa.errors %}
+                                <div class="text-danger">{{ form.mahasiswa.errors }}</div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="{{ form.matakuliah.id_for_label }}" class="form-label">Mata Kuliah</label>
+                            {{ form.matakuliah }}
+                            {% if form.matakuliah.errors %}
+                                <div class="text-danger">{{ form.matakuliah.errors }}</div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="{{ form.nilai.id_for_label }}" class="form-label">Nilai</label>
+                            {{ form.nilai }}
+                            {% if form.nilai.errors %}
+                                <div class="text-danger">{{ form.nilai.errors }}</div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="{{ form.semester.id_for_label }}" class="form-label">Semester</label>
+                            {{ form.semester }}
+                            {% if form.semester.errors %}
+                                <div class="text-danger">{{ form.semester.errors }}</div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="{{ form.tahun_ajaran.id_for_label }}" class="form-label">Tahun Ajaran</label>
+                            {{ form.tahun_ajaran }}
+                            {% if form.tahun_ajaran.errors %}
+                                <div class="text-danger">{{ form.tahun_ajaran.errors }}</div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="d-flex justify-content-between">
+                            <a href="{% url 'accounts:nilai-mahasiswa' %}" class="btn btn-secondary">Kembali</a>
+                            <button type="submit" class="btn btn-primary">Simpan</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

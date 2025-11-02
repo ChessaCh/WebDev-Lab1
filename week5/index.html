@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Landing Page</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Navbar section -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="#">Belajar Coding</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" aria-current="page" href="#">Beranda</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">Fitur</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" aria-disabled="true">Contact</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <!-- Hero section -->
+    <section id="home" class="hero">
+      <div class="container">
+        <!-- cara cpt bikin div = lgsng ". (nama class yg kita mau), enter" -->
+        <div class="row align-item-center">
+          <div class="col-lg-6">
+            <h1>Belajar Coding jadi Mudah</h1>
+            <p>
+              Platform belajar coding yang mudah untuk pemula. Mulai perjalanan
+              programming Anda bersama kami dengan metode yang mudah dipahami
+            </p>
+            <a href="features" class="btn btn-light btn-custom me-3"
+              >Mulai Belajar</a
+            >
+            <a href="#about" class="btn btn-outline btn-custom"
+              >Pelajari lebih</a
+            >
+          </div>
+          <div class="col-lg-6 text-center">
+            <div class="mt-5 mt-lg-0">
+              <!-- mt = margin top , lg = large (ukuran laptop), dimana ketika berada di ukuran large, margin topnya jd 5, kalo medium(md) / small, mt nya jd 0-->
+              <div
+                style="
+                  background: rgba(255, 255, 255, 0.1);
+                  padding: 3rem;
+                  border-radius: 20px;
+                  backdrop-filter: blur(10px);
+                "
+              >
+                <h3>Coding is Fun</h3>
+                <p>Bergabung dengan 10.000+ lebih siswa</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+      <div class="container">
+        <div class="row">
+          <div class="col-12 text-center mb-5">
+            <h2>Mengapa pilih EduCourse?</h2>
+            <p>
+              Fitur Fitur Unggulan yang membuat belajar coding jadi menyenangkan
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-lg-4 col-md-6 mb-4">
+          <div class="feature-card text-center">
+            <div class="feature-icon">🟥</div>
+            <h4>Materi lengkap</h4>
+            <p>
+              Kurikulum terstruktur dari basic hingga advanced dengan contoh
+              praktis yang mudah dipahami.
+            </p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6 mb-4">
+          <div class="feature-card text-center">
+            <div class="feature-icon">😄</div>
+            <h4>Mentor Berpengalaman</h4>
+            <p>
+              Belajar langsung dari programmer profesional dengan pengalaman
+              industri yang luas.
+            </p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6 mb-4">
+          <div class="feature-card text-center">
+            <div class="feature-icon">🏆</div>
+            <h4>Project Based</h4>
+            <p>
+              Pembelajaran berbasis project nyata untuk membangun portofolio
+              yang impressive.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- About -->
+    <section id="about" class="about">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-6">
+            <img src="gambaredu.png" class="img-fluid" />
+          </div>
+          <div class="col-lg-6">
+            <div class="ps-lg-5 mt-5 mt-lg-0">
+              <h2 class="display-5 fw-bold mb-4">Tentang TechLearn</h2>
+              <p class="lead">
+                Kami adalah platform edukasi teknologi yang berfokus pada
+                pembelajaran programming untuk pemula.
+              </p>
+              <p>
+                Dengan metode pembelajaran yang interaktif dan mentor yang
+                berpengalaman, kami telah membantu ribuan siswa memulai karir di
+                bidang teknologi.
+              </p>
+              <ul class="list-unstyled">
+                <li class="mb-2">✅10.000+ Siswa Aktif</li>
+                <li class="mb-2">✅95% Tingkat Kepuasan</li>
+                <li class="mb-2">✅24/7 Support</li>
+                <li class="mb-2">✅Sertifikat Resmi</li>
+              </ul>
+              <a href="#" class="btn btn-primary btn-custom">Hubungi Kami</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <footer>
+      <div class="container">
+        <div class="row">
+          <div class="col-12">
+            <h1>TechLearn</h1>
+            <p>&copy; 2024 TechLearn. Semua hak cipta dilindungi.</p>
+            <div class="social-links">
+              <a href="#" class="text-white me-3">Facebook</a>
+              <a href="#" class="text-white me-3">Instagram</a>
+              <a href="#" class="text-white me-3">Twitter</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
